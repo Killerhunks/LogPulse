@@ -1,0 +1,1508 @@
+{
+  "datasets": [
+    {
+      "dataset": "HDFS",
+      "source": "data/raw/hdfs/HDFS_2k.log",
+      "what": "Hadoop Distributed File System, 2,000-line loghub sample (Nov 2008, 37.7 h)",
+      "lines": 2000,
+      "parsed": 2000,
+      "parsed_pct": 100.0,
+      "unparsed_refs": [],
+      "start": "2008-11-09",
+      "end": "2008-11-11",
+      "levels": {
+        "INFO": 1920,
+        "WARN": 80
+      },
+      "services": {
+        "DataNode": 1058,
+        "FSNamesystem": 659,
+        "FSDataset": 263,
+        "DataBlockScanner": 20
+      },
+      "templates": 17,
+      "entity_key": "block ID",
+      "group_entity_key": "DataNode IP",
+      "entity_coverage_pct": 100.0,
+      "group_entity_coverage_pct": 64.6,
+      "entities": 1994,
+      "group_entities": 202,
+      "warning_templates": [
+        {
+          "template_id": "T09",
+          "template": "dfs.DataNode$DataXceiver <IP>:<NUM>:Got exception while serving <*> to /<IP>:",
+          "count": 80
+        }
+      ],
+      "metrics": [
+        {
+          "metric": "Block transfer size",
+          "source": "size <bytes> in addStoredBlock / Received block",
+          "count": 608,
+          "summary": "median 64.0 MiB; 573/608 (94.2%) are 64 MiB; 35 partial/non-standard (3.4 to 39.4 MiB)"
+        },
+        {
+          "metric": "Read-serving exception ratio",
+          "source": "DataXceiver 'Got exception while serving' vs 'Served block'",
+          "count": 160,
+          "summary": "80 exceptions / 160 serving ops (50.0% overall; peaks at 86.7% in burst hours)"
+        },
+        {
+          "metric": "Block deletion & invalidation ops",
+          "source": "FSDataset Deleting block + FSNamesystem invalidSet / ask to delete",
+          "count": 492,
+          "summary": "492 ops (24.6% of log volume), arriving in sharp GC waves (up to 132 ops/hr)"
+        },
+        {
+          "metric": "Under-replicated block recovery ops",
+          "source": "FSNamesystem 'ask to replicate' + DataNode transfer thread",
+          "count": 2,
+          "summary": "2 rare recovery events across 37.7 h"
+        },
+        {
+          "metric": "DataNode IP activity & WARN rate",
+          "source": "IPv4 addresses extracted from DataXceiver / FSNamesystem lines",
+          "count": 202,
+          "summary": "202 DataNodes (median 6 lines/node); worst WARN rate 60.0% (10.251.26.8)"
+        }
+      ],
+      "top_group_hotspots": [
+        {
+          "group": "10.251.26.8",
+          "lines": 5,
+          "elevated": 3,
+          "rate_pct": 60.0
+        },
+        {
+          "group": "10.251.126.255",
+          "lines": 8,
+          "elevated": 3,
+          "rate_pct": 37.5
+        },
+        {
+          "group": "10.251.215.70",
+          "lines": 5,
+          "elevated": 2,
+          "rate_pct": 40.0
+        },
+        {
+          "group": "10.251.42.246",
+          "lines": 5,
+          "elevated": 2,
+          "rate_pct": 40.0
+        },
+        {
+          "group": "10.251.74.79",
+          "lines": 6,
+          "elevated": 2,
+          "rate_pct": 33.3
+        }
+      ],
+      "spikes": {
+        "freq": "1h",
+        "windows_analyzed": 39,
+        "elevated_median": 0.0,
+        "elevated_limit": 6.7,
+        "elevated_spike_count": 4,
+        "top_elevated_spikes": [
+          {
+            "window": "2008-11-09 22:00:00",
+            "total": 15,
+            "elevated": 13,
+            "severe": 0,
+            "warns": 13,
+            "z": 5.8,
+            "top_template": "T09",
+            "ref": "HDFS_2k.log:88"
+          },
+          {
+            "window": "2008-11-10 08:00:00",
+            "total": 29,
+            "elevated": 13,
+            "severe": 0,
+            "warns": 13,
+            "z": 5.8,
+            "top_template": "T09",
+            "ref": "HDFS_2k.log:320"
+          },
+          {
+            "window": "2008-11-10 13:00:00",
+            "total": 17,
+            "elevated": 11,
+            "severe": 0,
+            "warns": 11,
+            "z": 4.9,
+            "top_template": "T09",
+            "ref": "HDFS_2k.log:686"
+          },
+          {
+            "window": "2008-11-09 21:00:00",
+            "total": 58,
+            "elevated": 7,
+            "severe": 0,
+            "warns": 7,
+            "z": 3.1,
+            "top_template": "T03",
+            "ref": "HDFS_2k.log:30"
+          }
+        ],
+        "volume_median": 30.0,
+        "volume_limit": 150.1,
+        "volume_spike_count": 2,
+        "top_volume_spikes": [
+          {
+            "window": "2008-11-10 10:00:00",
+            "total": 171,
+            "elevated": 0,
+            "z": 3.5,
+            "top_template": "T05",
+            "ref": "HDFS_2k.log:362"
+          },
+          {
+            "window": "2008-11-10 21:00:00",
+            "total": 169,
+            "elevated": 0,
+            "z": 3.5,
+            "top_template": "T05",
+            "ref": "HDFS_2k.log:807"
+          }
+        ]
+      },
+      "correlations": {
+        "dataset": "HDFS",
+        "window_freq": "1h",
+        "top_template_correlations": [
+          {
+            "dataset": "HDFS",
+            "template_a": "T08",
+            "level_a": "INFO",
+            "count_a": 80,
+            "template_b": "T09",
+            "level_b": "WARN",
+            "count_b": 80,
+            "pearson_r": 0.688,
+            "involves_error_or_warn": true,
+            "desc_a": "dfs.DataNode$DataXceiver <IP>:<NUM> Served block <*> to /<IP>",
+            "desc_b": "dfs.DataNode$DataXceiver <IP>:<NUM>:Got exception while serving <*> to"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T05",
+            "level_a": "INFO",
+            "count_a": 263,
+            "template_b": "T06",
+            "level_b": "INFO",
+            "count_b": 224,
+            "pearson_r": 0.923,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.FSDataset Deleting block <*> file <*>",
+            "desc_b": "dfs.FSNamesystem BLOCK* NameSystem.delete: <*> is added to invalidSet "
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T01",
+            "level_a": "INFO",
+            "count_a": 314,
+            "template_b": "T04",
+            "level_b": "INFO",
+            "count_b": 292,
+            "pearson_r": 0.917,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.FSNamesystem BLOCK* NameSystem.addStoredBlock: blockMap updated: <",
+            "desc_b": "dfs.DataNode$DataXceiver Receiving block <*> src: /<IP>:<NUM> dest: /<"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T01",
+            "level_a": "INFO",
+            "count_a": 314,
+            "template_b": "T03",
+            "level_b": "INFO",
+            "count_b": 292,
+            "pearson_r": 0.907,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.FSNamesystem BLOCK* NameSystem.addStoredBlock: blockMap updated: <",
+            "desc_b": "dfs.DataNode$PacketResponder Received block <*> of size <NUM> from /<I"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T01",
+            "level_a": "INFO",
+            "count_a": 314,
+            "template_b": "T02",
+            "level_b": "INFO",
+            "count_b": 311,
+            "pearson_r": 0.901,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.FSNamesystem BLOCK* NameSystem.addStoredBlock: blockMap updated: <",
+            "desc_b": "dfs.DataNode$PacketResponder PacketResponder <NUM> for block <*> termi"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T02",
+            "level_a": "INFO",
+            "count_a": 311,
+            "template_b": "T03",
+            "level_b": "INFO",
+            "count_b": 292,
+            "pearson_r": 0.883,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.DataNode$PacketResponder PacketResponder <NUM> for block <*> termi",
+            "desc_b": "dfs.DataNode$PacketResponder Received block <*> of size <NUM> from /<I"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T03",
+            "level_a": "INFO",
+            "count_a": 292,
+            "template_b": "T04",
+            "level_b": "INFO",
+            "count_b": 292,
+            "pearson_r": 0.874,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.DataNode$PacketResponder Received block <*> of size <NUM> from /<I",
+            "desc_b": "dfs.DataNode$DataXceiver Receiving block <*> src: /<IP>:<NUM> dest: /<"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T03",
+            "level_a": "INFO",
+            "count_a": 292,
+            "template_b": "T07",
+            "level_b": "INFO",
+            "count_b": 115,
+            "pearson_r": 0.844,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.DataNode$PacketResponder Received block <*> of size <NUM> from /<I",
+            "desc_b": "dfs.FSNamesystem BLOCK* NameSystem.allocateBlock: <*> <*>"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T02",
+            "level_a": "INFO",
+            "count_a": 311,
+            "template_b": "T07",
+            "level_b": "INFO",
+            "count_b": 115,
+            "pearson_r": 0.841,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.DataNode$PacketResponder PacketResponder <NUM> for block <*> termi",
+            "desc_b": "dfs.FSNamesystem BLOCK* NameSystem.allocateBlock: <*> <*>"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T01",
+            "level_a": "INFO",
+            "count_a": 314,
+            "template_b": "T07",
+            "level_b": "INFO",
+            "count_b": 115,
+            "pearson_r": 0.83,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.FSNamesystem BLOCK* NameSystem.addStoredBlock: blockMap updated: <",
+            "desc_b": "dfs.FSNamesystem BLOCK* NameSystem.allocateBlock: <*> <*>"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T02",
+            "level_a": "INFO",
+            "count_a": 311,
+            "template_b": "T04",
+            "level_b": "INFO",
+            "count_b": 292,
+            "pearson_r": 0.823,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.DataNode$PacketResponder PacketResponder <NUM> for block <*> termi",
+            "desc_b": "dfs.DataNode$DataXceiver Receiving block <*> src: /<IP>:<NUM> dest: /<"
+          },
+          {
+            "dataset": "HDFS",
+            "template_a": "T04",
+            "level_a": "INFO",
+            "count_a": 292,
+            "template_b": "T07",
+            "level_b": "INFO",
+            "count_b": 115,
+            "pearson_r": 0.687,
+            "involves_error_or_warn": false,
+            "desc_a": "dfs.DataNode$DataXceiver Receiving block <*> src: /<IP>:<NUM> dest: /<",
+            "desc_b": "dfs.FSNamesystem BLOCK* NameSystem.allocateBlock: <*> <*>"
+          }
+        ],
+        "sequential_error_cascades": [],
+        "special_patterns": [
+          {
+            "pattern": "Read-serving exception coupling (T09 <-> T08) vs Write pipeline separation",
+            "occurrences": 80,
+            "detail": "All 80 HDFS WARN lines are DataXceiver serving exceptions (T09), positively correlated with Served block (T08, r = +0.688) and negatively correlated with write-pipeline events (T01-T04, r = -0.35 to -0.42). Serving failure rate hits 69%-87% during read bursts.",
+            "evidence_refs": [
+              "HDFS_2k.log:78",
+              "HDFS_2k.log:79",
+              "HDFS_2k.log:81",
+              "HDFS_2k.log:82"
+            ]
+          },
+          {
+            "pattern": "Garbage-collection deletion cascade (NameSystem invalidSet <-> FSDataset Deleting block)",
+            "occurrences": 487,
+            "detail": "487 delete/invalidSet events strongly coupled hourly (r = +0.923), peaking at 132 ops/hr (2008-11-10 10:00) and 87 ops/hr (2008-11-10 21:00).",
+            "evidence_refs": [
+              "HDFS_2k.log:292",
+              "HDFS_2k.log:362",
+              "HDFS_2k.log:363"
+            ]
+          }
+        ]
+      },
+      "early_warning": {
+        "dataset": "HDFS",
+        "signal": "First DataXceiver serving exception (WARN) predicts read-path burst within 10 min",
+        "horizon_min": 10,
+        "events": 80,
+        "followed_count": 57,
+        "followed_pct": 71.2,
+        "multi_event_bursts": 14,
+        "lead_time_s": {
+          "min": 1.0,
+          "median": 181.0,
+          "max": 600.0
+        },
+        "top_bursts": [
+          {
+            "burst_id": 1,
+            "start_ts": "2008-11-09 21:40:43",
+            "end_ts": "2008-11-09 22:26:50",
+            "events_in_burst": 15,
+            "groups_affected": 15,
+            "lead_to_next_s": 199.0,
+            "burst_span_s": 2767.0,
+            "first_ref": "HDFS_2k.log:78",
+            "first_group": "10.251.30.85"
+          },
+          {
+            "burst_id": 9,
+            "start_ts": "2008-11-10 08:05:46",
+            "end_ts": "2008-11-10 08:30:45",
+            "events_in_burst": 13,
+            "groups_affected": 13,
+            "lead_to_next_s": 181.0,
+            "burst_span_s": 1499.0,
+            "first_ref": "HDFS_2k.log:320",
+            "first_group": "10.251.111.130"
+          },
+          {
+            "burst_id": 11,
+            "start_ts": "2008-11-10 12:41:59",
+            "end_ts": "2008-11-10 13:25:23",
+            "events_in_burst": 11,
+            "groups_affected": 11,
+            "lead_to_next_s": 378.0,
+            "burst_span_s": 2604.0,
+            "first_ref": "HDFS_2k.log:681",
+            "first_group": "10.251.70.5"
+          },
+          {
+            "burst_id": 10,
+            "start_ts": "2008-11-10 09:12:16",
+            "end_ts": "2008-11-10 09:40:19",
+            "events_in_burst": 6,
+            "groups_affected": 5,
+            "lead_to_next_s": 214.0,
+            "burst_span_s": 1683.0,
+            "first_ref": "HDFS_2k.log:349",
+            "first_group": "10.251.107.50"
+          },
+          {
+            "burst_id": 2,
+            "start_ts": "2008-11-09 22:39:10",
+            "end_ts": "2008-11-09 22:47:41",
+            "events_in_burst": 5,
+            "groups_affected": 5,
+            "lead_to_next_s": 104.0,
+            "burst_span_s": 511.0,
+            "first_ref": "HDFS_2k.log:98",
+            "first_group": "10.251.43.210"
+          },
+          {
+            "burst_id": 13,
+            "start_ts": "2008-11-10 13:54:29",
+            "end_ts": "2008-11-10 13:58:06",
+            "events_in_burst": 3,
+            "groups_affected": 3,
+            "lead_to_next_s": 144.0,
+            "burst_span_s": 217.0,
+            "first_ref": "HDFS_2k.log:698",
+            "first_group": "10.251.70.37"
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "BGL",
+      "source": "data/raw/bgl/BGL_2k.log",
+      "what": "Blue Gene/L supercomputer, 2,000-line loghub sample (Jun 2005 - Jan 2006, alert label per line)",
+      "lines": 2000,
+      "parsed": 2000,
+      "parsed_pct": 100.0,
+      "unparsed_refs": [],
+      "start": "2005-06-03",
+      "end": "2006-01-03",
+      "levels": {
+        "INFO": 1597,
+        "FATAL": 347,
+        "ERROR": 41,
+        "WARNING": 8,
+        "SEVERE": 7
+      },
+      "services": {
+        "KERNEL": 1820,
+        "APP": 107,
+        "DISCOVERY": 35,
+        "MMCS": 35,
+        "HARDWARE": 3
+      },
+      "templates": 100,
+      "entity_key": "node ID",
+      "group_entity_key": "rack ID",
+      "entity_coverage_pct": 100.0,
+      "group_entity_coverage_pct": 97.8,
+      "entities": 1778,
+      "group_entities": 64,
+      "warning_templates": [
+        {
+          "template_id": "T33",
+          "template": "DISCOVERY Node card is not fully functional",
+          "count": 6
+        },
+        {
+          "template_id": "T84",
+          "template": "HARDWARE PrepareForService shutting down NodeCard(mLctn(R2<NUM>-M1-N2), mCardSernum(<NUM>4c3<NUM>4b3<NUM>), mLp(FF:F2:9F:<NUM>:CF:0F:<NUM>:0D:<NUM>:E9:<NUM>:F0), mIp(<IP>), mType(<NUM>)) as part of Service Action <NUM>",
+          "count": 1
+        },
+        {
+          "template_id": "T92",
+          "template": "HARDWARE PrepareForService shutting down Node card(mLctn(R1<NUM>-M1-N2), mCardSernum(<NUM>4c3<NUM>4b3<NUM>), mLp(FF:F2:9F:<NUM>:E0:DA:<NUM>:0D:<NUM>:E9:1F:<NUM>), mIp(<IP>), mType(<NUM>)) as part of Service Action <NUM>",
+          "count": 1
+        }
+      ],
+      "alerts": 143,
+      "alert_categories": {
+        "KERNDTLB": 60,
+        "KERNSTOR": 30,
+        "APPSEV": 17,
+        "KERNMNTF": 11,
+        "KERNTERM": 7,
+        "KERNREC": 5,
+        "APPRES": 4,
+        "APPREAD": 3,
+        "KERNRTSP": 2,
+        "APPTO": 2,
+        "APPCHILD": 1,
+        "APPOUT": 1
+      },
+      "alerts_by_level": {
+        "ERROR": {
+          "lines": 41,
+          "alerts": 0
+        },
+        "FATAL": {
+          "lines": 347,
+          "alerts": 143
+        },
+        "INFO": {
+          "lines": 1597,
+          "alerts": 0
+        },
+        "SEVERE": {
+          "lines": 7,
+          "alerts": 0
+        },
+        "WARNING": {
+          "lines": 8,
+          "alerts": 0
+        }
+      },
+      "severity_as_detector": [
+        {
+          "rule": "level is FATAL",
+          "flagged": 347,
+          "caught": 143,
+          "missed": 0,
+          "false_alarms": 204,
+          "precision": 0.41,
+          "recall": 1.0
+        },
+        {
+          "rule": "level is FATAL, ERROR or SEVERE",
+          "flagged": 395,
+          "caught": 143,
+          "missed": 0,
+          "false_alarms": 252,
+          "precision": 0.36,
+          "recall": 1.0
+        }
+      ],
+      "alert_share_in_alert_only_templates_pct": 78.3,
+      "metrics": [
+        {
+          "metric": "Correctable memory errors (CE sym)",
+          "source": "KERNEL 'CE sym <N>, at <addr> mask <mask>'",
+          "count": 92,
+          "summary": "92 events across 38 racks (symbols 0 to 35)"
+        },
+        {
+          "metric": "DDR memory errors corrected",
+          "source": "KERNEL '<N> ddr error(s) detected and corrected'",
+          "count": 42,
+          "summary": "42 reports, median 1 errors/event, max 159 errors in one event"
+        },
+        {
+          "metric": "CPU alignment exceptions",
+          "source": "KERNEL '<N> double-hummer / floating point / integer alignment exceptions'",
+          "count": 239,
+          "summary": "239 reports, median 1,146,800, max 1,401,390,016"
+        },
+        {
+          "metric": "Kernel total interrupts",
+          "source": "KERNEL '<N> total interrupts. <M> critical input interrupts'",
+          "count": 71,
+          "summary": "71 reports, median 10,708, range 720 to 10,766"
+        },
+        {
+          "metric": "Core dump generation events",
+          "source": "KERNEL 'generating core.<id>'",
+          "count": 721,
+          "summary": "721 core dumps (36.0% of all BGL lines) across 32 racks"
+        }
+      ],
+      "top_group_hotspots": [
+        {
+          "group": "R30",
+          "lines": 97,
+          "elevated": 61,
+          "fatal": 62,
+          "rate_pct": 62.9
+        },
+        {
+          "group": "R01",
+          "lines": 50,
+          "elevated": 5,
+          "fatal": 11,
+          "rate_pct": 10.0
+        },
+        {
+          "group": "R04",
+          "lines": 30,
+          "elevated": 5,
+          "fatal": 6,
+          "rate_pct": 16.7
+        },
+        {
+          "group": "R63",
+          "lines": 51,
+          "elevated": 5,
+          "fatal": 5,
+          "rate_pct": 9.8
+        },
+        {
+          "group": "R46",
+          "lines": 7,
+          "elevated": 4,
+          "fatal": 6,
+          "rate_pct": 57.1
+        },
+        {
+          "group": "R20",
+          "lines": 71,
+          "elevated": 3,
+          "fatal": 24,
+          "rate_pct": 4.2
+        }
+      ],
+      "spikes": {
+        "freq": "1h",
+        "windows_analyzed": 456,
+        "elevated_median": 0.0,
+        "elevated_limit": 4.0,
+        "elevated_spike_count": 15,
+        "top_elevated_spikes": [
+          {
+            "window": "2005-06-14 10:00:00",
+            "total": 57,
+            "elevated": 57,
+            "severe": 57,
+            "warns": 0,
+            "z": 76.9,
+            "top_template": "T14",
+            "ref": "BGL_2k.log:226"
+          },
+          {
+            "window": "2005-06-14 09:00:00",
+            "total": 40,
+            "elevated": 40,
+            "severe": 40,
+            "warns": 0,
+            "z": 54.0,
+            "top_template": "T09",
+            "ref": "BGL_2k.log:186"
+          },
+          {
+            "window": "2005-06-14 11:00:00",
+            "total": 31,
+            "elevated": 31,
+            "severe": 31,
+            "warns": 0,
+            "z": 41.8,
+            "top_template": "T29",
+            "ref": "BGL_2k.log:283"
+          },
+          {
+            "window": "2005-09-20 12:00:00",
+            "total": 26,
+            "elevated": 24,
+            "severe": 24,
+            "warns": 0,
+            "z": 32.4,
+            "top_template": "T11",
+            "ref": "BGL_2k.log:1415"
+          },
+          {
+            "window": "2005-08-12 23:00:00",
+            "total": 15,
+            "elevated": 15,
+            "severe": 15,
+            "warns": 0,
+            "z": 20.2,
+            "top_template": "T19",
+            "ref": "BGL_2k.log:1239"
+          },
+          {
+            "window": "2005-06-13 17:00:00",
+            "total": 15,
+            "elevated": 15,
+            "severe": 15,
+            "warns": 0,
+            "z": 20.2,
+            "top_template": "T09",
+            "ref": "BGL_2k.log:166"
+          },
+          {
+            "window": "2005-06-11 19:00:00",
+            "total": 15,
+            "elevated": 15,
+            "severe": 15,
+            "warns": 0,
+            "z": 20.2,
+            "top_template": "T07",
+            "ref": "BGL_2k.log:120"
+          },
+          {
+            "window": "2005-06-11 22:00:00",
+            "total": 12,
+            "elevated": 12,
+            "severe": 12,
+            "warns": 0,
+            "z": 16.2,
+            "top_template": "T07",
+            "ref": "BGL_2k.log:149"
+          }
+        ],
+        "volume_median": 1.0,
+        "volume_limit": 20.0,
+        "volume_spike_count": 22,
+        "top_volume_spikes": [
+          {
+            "window": "2005-12-01 08:00:00",
+            "total": 64,
+            "elevated": 0,
+            "z": 28.3,
+            "top_template": "T06",
+            "ref": "BGL_2k.log:1864"
+          },
+          {
+            "window": "2005-06-14 10:00:00",
+            "total": 57,
+            "elevated": 57,
+            "z": 25.2,
+            "top_template": "T14",
+            "ref": "BGL_2k.log:226"
+          },
+          {
+            "window": "2005-12-01 06:00:00",
+            "total": 56,
+            "elevated": 0,
+            "z": 24.7,
+            "top_template": "T06",
+            "ref": "BGL_2k.log:1807"
+          },
+          {
+            "window": "2005-07-09 21:00:00",
+            "total": 44,
+            "elevated": 0,
+            "z": 19.3,
+            "top_template": "T01",
+            "ref": "BGL_2k.log:757"
+          },
+          {
+            "window": "2005-11-03 15:00:00",
+            "total": 44,
+            "elevated": 0,
+            "z": 19.3,
+            "top_template": "T02",
+            "ref": "BGL_2k.log:1556"
+          },
+          {
+            "window": "2005-06-14 09:00:00",
+            "total": 40,
+            "elevated": 40,
+            "z": 17.5,
+            "top_template": "T09",
+            "ref": "BGL_2k.log:186"
+          }
+        ]
+      },
+      "correlations": {
+        "dataset": "BGL",
+        "window_freq": "1h",
+        "top_template_correlations": [
+          {
+            "dataset": "BGL",
+            "template_a": "T44",
+            "level_a": "FATAL",
+            "count_a": 4,
+            "template_b": "T50",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 1.0,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL program interrupt: fp cr field .............<NUM>",
+            "desc_b": "KERNEL guaranteed <*> cache block <*>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T51",
+            "level_a": "FATAL",
+            "count_a": 3,
+            "template_b": "T52",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 1.0,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL icache prefetch <*>",
+            "desc_b": "KERNEL disable store gathering..................<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T38",
+            "level_a": "FATAL",
+            "count_a": 5,
+            "template_b": "T48",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 0.992,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL floating pt ex mode <NUM> enable......<NUM>",
+            "desc_b": "KERNEL problem state (<NUM>=sup,<NUM>=usr).......<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T42",
+            "level_a": "FATAL",
+            "count_a": 4,
+            "template_b": "T48",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 0.99,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL machine state register: 0x0<NUM>",
+            "desc_b": "KERNEL problem state (<NUM>=sup,<NUM>=usr).......<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T29",
+            "level_a": "FATAL",
+            "count_a": 7,
+            "template_b": "T42",
+            "level_b": "FATAL",
+            "count_b": 4,
+            "pearson_r": 0.988,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL core configuration register: 0x0<NUM>",
+            "desc_b": "KERNEL machine state register: 0x0<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T29",
+            "level_a": "FATAL",
+            "count_a": 7,
+            "template_b": "T51",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 0.986,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL core configuration register: 0x0<NUM>",
+            "desc_b": "KERNEL icache prefetch <*>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T29",
+            "level_a": "FATAL",
+            "count_a": 7,
+            "template_b": "T52",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 0.986,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL core configuration register: 0x0<NUM>",
+            "desc_b": "KERNEL disable store gathering..................<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T32",
+            "level_a": "FATAL,INFO",
+            "count_a": 6,
+            "template_b": "T44",
+            "level_b": "FATAL",
+            "count_b": 4,
+            "pearson_r": 0.981,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL exception syndrome register: 0x0<NUM>",
+            "desc_b": "KERNEL program interrupt: fp cr field .............<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T32",
+            "level_a": "FATAL,INFO",
+            "count_a": 6,
+            "template_b": "T50",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 0.981,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL exception syndrome register: 0x0<NUM>",
+            "desc_b": "KERNEL guaranteed <*> cache block <*>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T14",
+            "level_a": "FATAL,INFO",
+            "count_a": 21,
+            "template_b": "T23",
+            "level_b": "FATAL,INFO",
+            "count_b": 10,
+            "pearson_r": 0.978,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL program interrupt: <*> <*>",
+            "desc_b": "KERNEL data store interrupt caused by <*>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T38",
+            "level_a": "FATAL",
+            "count_a": 5,
+            "template_b": "T42",
+            "level_b": "FATAL",
+            "count_b": 4,
+            "pearson_r": 0.965,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL floating pt ex mode <NUM> enable......<NUM>",
+            "desc_b": "KERNEL machine state register: 0x0<NUM>"
+          },
+          {
+            "dataset": "BGL",
+            "template_a": "T29",
+            "level_a": "FATAL",
+            "count_a": 7,
+            "template_b": "T48",
+            "level_b": "FATAL",
+            "count_b": 3,
+            "pearson_r": 0.956,
+            "involves_error_or_warn": true,
+            "desc_a": "KERNEL core configuration register: 0x0<NUM>",
+            "desc_b": "KERNEL problem state (<NUM>=sup,<NUM>=usr).......<NUM>"
+          }
+        ],
+        "sequential_error_cascades": [
+          {
+            "dataset": "BGL",
+            "from_template": "T09",
+            "to_template": "T13",
+            "from_level": "FATAL",
+            "to_level": "FATAL,INFO",
+            "occurrences": 6,
+            "same_group_count": 1,
+            "median_gap_s": 33.78,
+            "from_desc": "KERNEL data <*> <*>",
+            "to_desc": "KERNEL instruction <*> <*>",
+            "sample_ref": "BGL_2k.log:173 -> BGL_2k.log:174"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T35",
+            "to_template": "T41",
+            "from_level": "FATAL",
+            "to_level": "FATAL",
+            "occurrences": 3,
+            "same_group_count": 3,
+            "median_gap_s": 31.52,
+            "from_desc": "KERNEL rts: kernel terminated for reason <NUM>",
+            "to_desc": "KERNEL Error receiving packet on tree network, expecting type <NU",
+            "sample_ref": "BGL_2k.log:1520 -> BGL_2k.log:1521"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T13",
+            "to_template": "T09",
+            "from_level": "FATAL,INFO",
+            "to_level": "FATAL",
+            "occurrences": 3,
+            "same_group_count": 0,
+            "median_gap_s": 26.83,
+            "from_desc": "KERNEL instruction <*> <*>",
+            "to_desc": "KERNEL data <*> <*>",
+            "sample_ref": "BGL_2k.log:204 -> BGL_2k.log:205"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T28",
+            "to_template": "T23",
+            "from_level": "FATAL",
+            "to_level": "FATAL,INFO",
+            "occurrences": 2,
+            "same_group_count": 0,
+            "median_gap_s": 5.44,
+            "from_desc": "KERNEL machine <*> <*>",
+            "to_desc": "KERNEL data store interrupt caused by <*>",
+            "sample_ref": "BGL_2k.log:240 -> BGL_2k.log:241"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T50",
+            "to_template": "T44",
+            "from_level": "FATAL",
+            "to_level": "FATAL",
+            "occurrences": 2,
+            "same_group_count": 0,
+            "median_gap_s": 17.09,
+            "from_desc": "KERNEL guaranteed <*> cache block <*>",
+            "to_desc": "KERNEL program interrupt: fp cr field .............<NUM>",
+            "sample_ref": "BGL_2k.log:276 -> BGL_2k.log:277"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T51",
+            "to_template": "T42",
+            "from_level": "FATAL",
+            "to_level": "FATAL",
+            "occurrences": 2,
+            "same_group_count": 0,
+            "median_gap_s": 31.6,
+            "from_desc": "KERNEL icache prefetch <*>",
+            "to_desc": "KERNEL machine state register: 0x0<NUM>",
+            "sample_ref": "BGL_2k.log:283 -> BGL_2k.log:284"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T32",
+            "to_template": "T14",
+            "from_level": "FATAL,INFO",
+            "to_level": "FATAL,INFO",
+            "occurrences": 1,
+            "same_group_count": 1,
+            "median_gap_s": 75.29,
+            "from_desc": "KERNEL exception syndrome register: 0x0<NUM>",
+            "to_desc": "KERNEL program interrupt: <*> <*>",
+            "sample_ref": "BGL_2k.log:235 -> BGL_2k.log:236"
+          },
+          {
+            "dataset": "BGL",
+            "from_template": "T28",
+            "to_template": "T38",
+            "from_level": "FATAL",
+            "to_level": "FATAL",
+            "occurrences": 1,
+            "same_group_count": 1,
+            "median_gap_s": 17.22,
+            "from_desc": "KERNEL machine <*> <*>",
+            "to_desc": "KERNEL floating pt ex mode <NUM> enable......<NUM>",
+            "sample_ref": "BGL_2k.log:262 -> BGL_2k.log:263"
+          }
+        ],
+        "special_patterns": [
+          {
+            "pattern": "Single-midplane KERNDTLB fault storm",
+            "occurrences": 60,
+            "detail": "All 60 KERNDTLB FATAL alerts (42% of all BGL alerts) hit one midplane (R30-M0) over 5.9 hours on 2005-06-11.",
+            "evidence_refs": [
+              "BGL_2k.log:104",
+              "BGL_2k.log:105",
+              "BGL_2k.log:106"
+            ]
+          },
+          {
+            "pattern": "Tree-network packet error (KERNREC) <-> Kernel termination (KERNTERM) cascade",
+            "occurrences": 3,
+            "detail": "KERNREC and KERNTERM co-occur within seconds on the same rack across 3 separate outages (2005-10-28, 2005-11-14, 2005-11-15).",
+            "evidence_refs": [
+              "BGL_2k.log:1030",
+              "BGL_2k.log:1259",
+              "BGL_2k.log:1260",
+              "BGL_2k.log:1520"
+            ]
+          },
+          {
+            "pattern": "Multi-rack KERNSTOR interrupt & register dump storm",
+            "occurrences": 30,
+            "detail": "30 KERNSTOR alerts spread across 18 racks on 2005-06-13/14, strongly correlated (r = 0.95) with non-alert instruction/program interrupt dumps.",
+            "evidence_refs": [
+              "BGL_2k.log:166",
+              "BGL_2k.log:167",
+              "BGL_2k.log:168"
+            ]
+          }
+        ]
+      },
+      "early_warning": {
+        "dataset": "BGL",
+        "signal": "First RAS FATAL alert predicts rack/cluster burst within 10 min",
+        "horizon_min": 10,
+        "events": 143,
+        "followed_count": 89,
+        "followed_pct": 62.2,
+        "multi_event_bursts": 24,
+        "lead_time_s": {
+          "min": 0.0,
+          "median": 86.0,
+          "max": 595.3
+        },
+        "top_bursts": [
+          {
+            "burst_id": 6,
+            "start_ts": "2005-06-11 19:24:03.186547",
+            "end_ts": "2005-06-11 20:08:20.603096",
+            "events_in_burst": 14,
+            "groups_affected": 1,
+            "lead_to_next_s": 42.8,
+            "burst_span_s": 2657.4,
+            "first_ref": "BGL_2k.log:123",
+            "first_group": "R30"
+          },
+          {
+            "burst_id": 7,
+            "start_ts": "2005-06-11 20:54:17.510380",
+            "end_ts": "2005-06-11 21:33:53.535990",
+            "events_in_burst": 10,
+            "groups_affected": 1,
+            "lead_to_next_s": 476.1,
+            "burst_span_s": 2376.0,
+            "first_ref": "BGL_2k.log:137",
+            "first_group": "R30"
+          },
+          {
+            "burst_id": 15,
+            "start_ts": "2005-06-14 09:51:37.041158",
+            "end_ts": "2005-06-14 09:56:18.293090",
+            "events_in_burst": 9,
+            "groups_affected": 9,
+            "lead_to_next_s": 45.3,
+            "burst_span_s": 281.3,
+            "first_ref": "BGL_2k.log:210",
+            "first_group": "R20"
+          },
+          {
+            "burst_id": 12,
+            "start_ts": "2005-06-13 17:36:43.927885",
+            "end_ts": "2005-06-13 17:44:11.050768",
+            "events_in_burst": 8,
+            "groups_affected": 7,
+            "lead_to_next_s": 78.8,
+            "burst_span_s": 447.1,
+            "first_ref": "BGL_2k.log:166",
+            "first_group": "R10"
+          },
+          {
+            "burst_id": 13,
+            "start_ts": "2005-06-14 09:06:45.752792",
+            "end_ts": "2005-06-14 09:13:51.996954",
+            "events_in_burst": 8,
+            "groups_affected": 6,
+            "lead_to_next_s": 71.4,
+            "burst_span_s": 426.2,
+            "first_ref": "BGL_2k.log:186",
+            "first_group": "R15"
+          },
+          {
+            "burst_id": 3,
+            "start_ts": "2005-06-11 17:42:39.794840",
+            "end_ts": "2005-06-11 18:03:02.884252",
+            "events_in_burst": 7,
+            "groups_affected": 1,
+            "lead_to_next_s": 252.2,
+            "burst_span_s": 1223.1,
+            "first_ref": "BGL_2k.log:105",
+            "first_group": "R30"
+          }
+        ]
+      }
+    }
+  ],
+  "openstack_correlations": {
+    "dataset": "OpenStack",
+    "window_freq": "1h",
+    "top_template_correlations": [
+      {
+        "dataset": "OpenStack",
+        "template_a": "T12",
+        "level_a": "WARNING",
+        "count_a": 3059,
+        "template_b": "T13",
+        "level_b": "INFO",
+        "count_b": 3059,
+        "pearson_r": 1.0,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance",
+        "desc_b": "nova.virt.libvirt.imagecache Removable base files: /var/lib/nova/insta"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T07",
+        "level_a": "INFO",
+        "count_a": 8260,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.997,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.compute.claims [instance: <UUID>] <*> <*> <NUM> <*> <*> <NUM> <*>",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T10",
+        "level_a": "INFO",
+        "count_a": 4130,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.997,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.compute.claims [instance: <UUID>] <*> limit not specified, defaul",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T12",
+        "level_a": "WARNING",
+        "count_a": 3059,
+        "template_b": "T14",
+        "level_b": "INFO",
+        "count_b": 2066,
+        "pearson_r": 0.997,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance",
+        "desc_b": "nova.virt.libvirt.driver [instance: <UUID>] Creating image"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T12",
+        "level_a": "WARNING",
+        "count_a": 3059,
+        "template_b": "T18",
+        "level_b": "INFO",
+        "count_b": 2065,
+        "pearson_r": 0.997,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance",
+        "desc_b": "nova.compute.claims [instance: <UUID>] Attempting claim: memory <NUM> "
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T12",
+        "level_a": "WARNING",
+        "count_a": 3059,
+        "template_b": "T19",
+        "level_b": "INFO",
+        "count_b": 2065,
+        "pearson_r": 0.997,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance",
+        "desc_b": "nova.compute.claims [instance: <UUID>] Claim successful"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T12",
+        "level_a": "WARNING",
+        "count_a": 3059,
+        "template_b": "T24",
+        "level_b": "INFO",
+        "count_b": 2064,
+        "pearson_r": 0.997,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance",
+        "desc_b": "nova.virt.libvirt.imagecache Removing base or swap file: /var/lib/nova"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T01",
+        "level_a": "INFO",
+        "count_a": 78330,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.996,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.osapi_compute.wsgi.server <IP> <*> <*> HTTP/<NUM>\" status: <NUM> ",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T06",
+        "level_a": "INFO",
+        "count_a": 10331,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.996,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.compute.manager [instance: <UUID>] VM <*> (Lifecycle Event)",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T08",
+        "level_a": "INFO",
+        "count_a": 4130,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.996,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.virt.libvirt.driver [instance: <UUID>] Instance <*> successfully.",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T09",
+        "level_a": "INFO",
+        "count_a": 4130,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.996,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.compute.manager [instance: <UUID>] Took <NUM> seconds to <*> the ",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      },
+      {
+        "dataset": "OpenStack",
+        "template_a": "T11",
+        "level_a": "INFO",
+        "count_a": 4053,
+        "template_b": "T12",
+        "level_b": "WARNING",
+        "count_b": 3059,
+        "pearson_r": 0.996,
+        "involves_error_or_warn": true,
+        "desc_a": "nova.compute.manager [instance: <UUID>] During sync_power_state the in",
+        "desc_b": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instance"
+      }
+    ],
+    "sequential_error_cascades": [
+      {
+        "dataset": "OpenStack",
+        "from_template": "T12",
+        "to_template": "T33",
+        "from_level": "WARNING",
+        "to_level": "WARNING",
+        "occurrences": 11,
+        "same_group_count": 11,
+        "median_gap_s": 8.52,
+        "from_desc": "nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/ins",
+        "to_desc": "nova.compute.manager While synchronizing instance power states, f",
+        "sample_ref": "openstack_abnormal.log:5451 -> openstack_abnormal.log:5474"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T32",
+        "to_template": "T40",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 8,
+        "same_group_count": 8,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "to_desc": "oslo_service.periodic_task self.image_cache_manager.update(contex",
+        "sample_ref": "openstack_normal1.log:27183 -> openstack_normal1.log:27186"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T40",
+        "to_template": "T32",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 8,
+        "same_group_count": 8,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task self.image_cache_manager.update(contex",
+        "to_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "sample_ref": "openstack_normal1.log:27186 -> openstack_normal1.log:27185"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T44",
+        "to_template": "T32",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 8,
+        "same_group_count": 8,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task backing_file = images.qemu_img_info(pa",
+        "to_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "sample_ref": "openstack_normal1.log:27194 -> openstack_normal1.log:27193"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T38",
+        "to_template": "T32",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 7,
+        "same_group_count": 7,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task task(self, context)",
+        "to_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "sample_ref": "openstack_normal1.log:27182 -> openstack_normal1.log:27181"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T32",
+        "to_template": "T39",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 6,
+        "same_group_count": 6,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "to_desc": "oslo_service.periodic_task self.driver.manage_image_cache(context",
+        "sample_ref": "openstack_normal1.log:27185 -> openstack_normal1.log:27184"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T32",
+        "to_template": "T44",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 6,
+        "same_group_count": 6,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "to_desc": "oslo_service.periodic_task backing_file = images.qemu_img_info(pa",
+        "sample_ref": "openstack_normal1.log:27195 -> openstack_normal1.log:27194"
+      },
+      {
+        "dataset": "OpenStack",
+        "from_template": "T32",
+        "to_template": "T43",
+        "from_level": "ERROR",
+        "to_level": "ERROR",
+        "occurrences": 6,
+        "same_group_count": 6,
+        "median_gap_s": 0.0,
+        "from_desc": "oslo_service.periodic_task File <*> line <NUM>, in <*>",
+        "to_desc": "oslo_service.periodic_task disk_path)",
+        "sample_ref": "openstack_normal1.log:27193 -> openstack_normal1.log:27192"
+      }
+    ],
+    "special_patterns": [
+      {
+        "pattern": "Daily 06:25 Keystone 503 -> CRITICAL cascade",
+        "occurrences": 2,
+        "detail": "nova-api logs HTTP 503 ERROR (T51) followed 2 ms later by CRITICAL (T53) on the exact same request_id at 06:25 UTC on consecutive days (healthy_A & healthy_B).",
+        "evidence_refs": [
+          "openstack_normal1.log:52309",
+          "openstack_normal2.log:123316"
+        ],
+        "examples": [
+          {
+            "run": "healthy_A",
+            "ts": "2017-05-16 06:25:02.867000",
+            "gap_ms": 2.0,
+            "refs": [
+              "openstack_normal1.log:52309",
+              "openstack_normal1.log:52311"
+            ]
+          },
+          {
+            "run": "healthy_B",
+            "ts": "2017-05-17 06:25:03.044000",
+            "gap_ms": 2.0,
+            "refs": [
+              "openstack_normal2.log:123316",
+              "openstack_normal2.log:123318"
+            ]
+          }
+        ]
+      },
+      {
+        "pattern": "Periodic image-cache qemu-img race during VM teardown",
+        "occurrences": 8,
+        "detail": "All 8 nova-compute tracebacks (184 ERROR lines across healthy_A & healthy_B) occur when periodic image-cache cleanup inspects a VM disk 14.3 s before 'VM Stopped' (8/8 matched to active VM teardown).",
+        "evidence_refs": [
+          "openstack_normal1.log:27179",
+          "openstack_normal2.log:10142",
+          "openstack_normal2.log:19714",
+          "openstack_normal2.log:34809"
+        ]
+      }
+    ]
+  },
+  "model": [
+    {
+      "dataset": "OpenStack",
+      "entity": "VM",
+      "learned_on": "healthy A",
+      "scored_on": "failure run",
+      "flagged": 5,
+      "caught": "4 of 4",
+      "false_alarms": 1,
+      "holdout_false_alarms": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "slow_steps": 5,
+      "unseen_steps": 0,
+      "rate_spike_lines": 0,
+      "signal_driver": "Gated step timing (Creating image -> VM Started)"
+    },
+    {
+      "dataset": "HDFS",
+      "entity": "block / DataNode",
+      "learned_on": "first half",
+      "scored_on": "second half",
+      "flagged": 3,
+      "slow_steps": 0,
+      "unseen_steps": 3,
+      "rate_spike_lines": 0,
+      "spike_windows_full": 6,
+      "caught": "3 rare ops + 4 WARN spike hrs (unlabelled)",
+      "false_alarms": null,
+      "signal_driver": "Unseen rare operational templates + WARN/GC spikes"
+    },
+    {
+      "dataset": "BGL",
+      "entity": "node / rack",
+      "learned_on": "first half",
+      "scored_on": "second half",
+      "flagged": 99,
+      "slow_steps": 0,
+      "unseen_steps": 99,
+      "rate_spike_lines": 70,
+      "spike_windows_full": 37,
+      "caught": "47 of 47",
+      "false_alarms": 52,
+      "precision": 0.47,
+      "recall": 1.0,
+      "signal_driver": "Unseen severe event family + FATAL storm spikes",
+      "baseline_severity_precision": 0.27
+    }
+  ]
+}

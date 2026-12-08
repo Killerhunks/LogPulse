@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "tool": "ingest_logs",
+    "why": "Load the 3 OpenStack runs into one canonical schema with file:line provenance",
+    "observation": "207,812 lines parsed, 8 unparsable (0.004%), 3 services, runs: failure_run 05-14 19:39 to 05-14 21:56, healthy_A 05-16 00:00 to 05-16 06:25, healthy_B 05-16 15:15 to 05-17 12:02",
+    "decision": null,
+    "seconds": 1.26
+  },
+  {
+    "step": 2,
+    "tool": "mine_templates(Drain3)",
+    "why": "Collapse free text into event types so behaviour can be counted and compared",
+    "observation": "53 templates; top 5 cover 65% of lines",
+    "decision": null,
+    "seconds": 2.18
+  },
+  {
+    "step": 3,
+    "tool": "profile_dataset",
+    "why": "Know the shape: services, levels, time ranges, join keys",
+    "observation": "ERROR+CRITICAL lines per run: {'failure_run': 0, 'healthy_A': 25, 'healthy_B': 163}; 26.8% of lines carry an instance ID, 92.5% a request ID (join keys for correlation)",
+    "decision": null,
+    "seconds": 0.05
+  },
+  {
+    "step": 4,
+    "tool": "extract_signals",
+    "why": "Mine the metrics hidden in messages: API latency, status codes, host resources, VM phase timings",
+    "observation": "98,733 API calls, 1,739 host resource snapshots, 2,064 VM lifecycles rebuilt ({'holdout': 1313, 'test': 196, 'train': 555}), 1,772 minute windows",
+    "decision": null,
+    "seconds": 1.08
+  },
+  {
+    "step": 5,
+    "tool": "run_classic_detectors",
+    "why": "Benchmark the standard approaches first, so our choice is justified by data",
+    "observation": "Error / warning spikes per minute: caught 0/4, false alarms on unseen healthy run 8; Template counts + Isolation Forest: caught 0/4, false alarms on unseen healthy run 347; Sequence novelty (DeepLog style): caught 0/4, false alarms on unseen healthy run 3",
+    "decision": null,
+    "seconds": 0.34
+  },
+  {
+    "step": 6,
+    "tool": "discover_signals",
+    "why": "Rank every candidate signal by how far the failure run goes beyond anything seen in 20.8 h of unseen healthy data",
+    "observation": "top signal = image_to_boot (Image creation and hypervisor boot): failure run max 107.4 robust deviations vs worst healthy 6.7, 5 VMs beyond healthy",
+    "decision": "drill into image_to_boot; error and latency style signals rank low, deprioritise them",
+    "seconds": 0.03
+  },
+  {
+    "step": 7,
+    "tool": "phase_timing_detector",
+    "why": "Decompose each VM lifecycle into phases and baseline each one on healthy A",
+    "observation": "naive z only: 71 false alarms on healthy B; with practical gate: 0 on healthy B, 5 VMs flagged in failure run; image_to_boot limit 16.3 s (healthy median 13.1 s)",
+    "decision": "keep the gated version; a 0.3 s wobble in a 0.2 s phase is statistically odd but operationally meaningless",
+    "seconds": 0.02
+  },
+  {
+    "step": 8,
+    "tool": "watchdog_replay",
+    "why": "Replay the failure run in time order and alert on the event that has NOT arrived yet",
+    "observation": "5 alerts in failure run, 0 on healthy B; for labelled failures the alert fired 6 to 28 s before the VM finished booting and 13 to 34 s before nova logged the slow spawn",
+    "decision": null,
+    "seconds": 0.08
+  },
+  {
+    "step": 9,
+    "tool": "skeptic_review",
+    "why": "Try to explain away every classic alarm before anyone is paged",
+    "observation": "all 188 ERROR/CRITICAL lines sit in the healthy runs (0 in the failure run): image cache housekeeping tracebacks and token validation hiccups; 98% of warnings are one template (T12) firing at a steady 94 to 131 per hour in every run, healthy or not",
+    "decision": "dismiss error and warning spikes as failure signals for this system; keep them as context only",
+    "seconds": 0.02
+  },
+  {
+    "step": 10,
+    "tool": "precursor_analysis",
+    "why": "Check whether one bad boot predicts the next ones (host level early warning)",
+    "observation": "3 of 5 slow boots were followed by another slow boot within 5 min; healthy runs had 0 slow boots in 1,868 VMs; warning before the next slow VM even started: 47 to 230 s",
+    "decision": "raise HOST risk on the first slow boot, not just the VM",
+    "seconds": 0.01
+  },
+  {
+    "step": 11,
+    "tool": "context_check",
+    "why": "Rule causes in or out: host capacity, API health, concurrent host activity",
+    "observation": "host around failures: RAM max 4.0% (healthy max 4.0%), vCPU 6.2% (healthy max 6.2%), disk 133% (thin provisioned, same in healthy runs: 133%); API p99 healthy A 0.511 s vs failure run 0.509 s; 0 host activities enriched during slow boots",
+    "decision": "not a capacity problem, not visible at the API, no busy neighbour: the delay lives inside the boot step itself",
+    "seconds": 0.51
+  },
+  {
+    "step": 12,
+    "tool": "validate_against_labels",
+    "why": "Score every detector on the 4 labelled failures, labels were never used for fitting",
+    "observation": "LogPulse phase timing (z + practical gate): recall 1.0, precision 0.8, healthy false alarms 0 | LogPulse missing event watchdog (replay): recall 1.0, precision 0.8, healthy false alarms 0",
+    "decision": null,
+    "seconds": 0.0
+  },
+  {
+    "step": 13,
+    "tool": "multi_dataset_and_correlate",
+    "why": "Run the unified multi-signal model, hidden metric extraction, error correlation and burst early warning across OpenStack, BGL and HDFS",
+    "observation": "BGL: caught 47 of 47 (precision 0.47 vs severity-only 0.27), 62.2% alerts followed within 10 min (median 86.0 s); HDFS: 3 rare ops + 4 WARN spike hrs, 71.2% WARNs followed within 10 min (median 181.0 s); 36 strong template correlations & 16 error cascades across all 3 datasets",
+    "decision": "one model generalizes cleanly: timing catches OpenStack, structural novelty + bursts catch BGL, rare ops + serving-exception spikes catch HDFS",
+    "seconds": 1.91
+  },
+  {
+    "step": 14,
+    "tool": "write_summary",
+    "why": "Turn the cross-dataset evidence ledger into a readable brief",
+    "observation": "written by gemini-3.5-flash-lite from the masked findings; 0 uncited lines dropped",
+    "decision": null,
+    "seconds": null
+  }
+]

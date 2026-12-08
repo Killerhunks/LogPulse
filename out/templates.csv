@@ -1,0 +1,54 @@
+template_id,template,count,services,levels,first_seen_run
+T01,"nova.osapi_compute.wsgi.server <IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>",78330,nova-api,INFO,failure_run
+T02,"nova.metadata.wsgi.server <IP>,<IP> ""GET <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>",20403,nova-api,INFO,failure_run
+T03,nova.virt.libvirt.imagecache image <UUID> at (/var/lib/nova/instances/_base/<HEX>): checking,12043,nova-compute,INFO,failure_run
+T04,"nova.virt.libvirt.imagecache image <UUID> at (/var/lib/nova/instances/_base/<HEX>): in use: on this node <NUM> local, <NUM> on other nodes sharing this instance storage",12043,nova-compute,INFO,failure_run
+T05,nova.virt.libvirt.imagecache Active base files: /var/lib/nova/instances/_base/<HEX>,12035,nova-compute,INFO,failure_run
+T06,nova.compute.manager [instance: <UUID>] VM <*> (Lifecycle Event),10331,nova-compute,INFO,failure_run
+T07,nova.compute.claims [instance: <UUID>] <*> <*> <NUM> <*> <*> <NUM> <*>,8260,nova-compute,INFO,failure_run
+T08,nova.virt.libvirt.driver [instance: <UUID>] Instance <*> successfully.,4130,nova-compute,INFO,failure_run
+T09,nova.compute.manager [instance: <UUID>] Took <NUM> seconds to <*> the instance on the hypervisor.,4130,nova-compute,INFO,failure_run
+T10,"nova.compute.claims [instance: <UUID>] <*> limit not specified, defaulting to unlimited",4130,nova-compute,INFO,failure_run
+T11,nova.compute.manager [instance: <UUID>] During sync_power_state the instance has a pending task <*> Skip.,4053,nova-compute,INFO,failure_run
+T12,nova.virt.libvirt.imagecache Unknown base file: /var/lib/nova/instances/_base/<HEX>,3059,nova-compute,WARNING,failure_run
+T13,nova.virt.libvirt.imagecache Removable base files: /var/lib/nova/instances/_base/<HEX>,3059,nova-compute,INFO,failure_run
+T14,nova.virt.libvirt.driver [instance: <UUID>] Creating image,2066,nova-compute,INFO,failure_run
+T15,nova.compute.manager [instance: <UUID>] Took <NUM> seconds to build instance.,2066,nova-compute,INFO,failure_run
+T16,nova.api.openstack.compute.server_external_events Creating event network-vif-plugged:<UUID> for instance <UUID>,2065,nova-api,INFO,failure_run
+T17,nova.compute.manager [instance: <UUID>] Took <NUM> seconds to deallocate network for instance.,2065,nova-compute,INFO,failure_run
+T18,"nova.compute.claims [instance: <UUID>] Attempting claim: memory <NUM> MB, disk <NUM> GB, vcpus <NUM> CPU",2065,nova-compute,INFO,failure_run
+T19,nova.compute.claims [instance: <UUID>] Claim successful,2065,nova-compute,INFO,failure_run
+T20,nova.compute.manager [instance: <UUID>] Terminating instance,2064,nova-compute,INFO,failure_run
+T21,nova.virt.libvirt.driver [instance: <UUID>] Deleting instance files /var/lib/nova/instances/<UUID>_del,2064,nova-compute,INFO,failure_run
+T22,nova.virt.libvirt.driver [instance: <UUID>] Deletion of /var/lib/nova/instances/<UUID>_del complete,2064,nova-compute,INFO,failure_run
+T23,nova.api.openstack.wsgi HTTP exception thrown: No instances found for any event,2064,nova-api,INFO,failure_run
+T24,nova.virt.libvirt.imagecache Removing base or swap file: /var/lib/nova/instances/_base/<HEX>,2064,nova-compute,INFO,failure_run
+T25,nova.compute.resource_tracker Auditing locally available compute resources for node cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us,1739,nova-compute,INFO,failure_run
+T26,"nova.compute.resource_tracker Total usable vcpus: <NUM>, total allocated vcpus: <NUM>",1739,nova-compute,INFO,failure_run
+T27,nova.compute.resource_tracker Final resource view: name=cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=<SIZE> used_ram=<SIZE> phys_disk=<SIZE> used_disk=<SIZE> total_vcpus=<NUM> used_vcpus=<NUM> pci_stats=[],1739,nova-compute,INFO,failure_run
+T28,nova.compute.resource_tracker Compute_service record updated for cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us,1739,nova-compute,INFO,failure_run
+T29,nova.virt.libvirt.imagecache Base or swap file too young to remove: /var/lib/nova/instances/_base/<HEX>,995,nova-compute,INFO,failure_run
+T30,nova.scheduler.host_manager Successfully synced instances from host 'cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us'.,502,nova-scheduler,INFO,failure_run
+T31,nova.scheduler.host_manager The instance sync for host 'cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.,364,nova-scheduler,INFO,failure_run
+T32,"oslo_service.periodic_task File <*> line <NUM>, in <*>",64,nova-compute,ERROR,healthy_A
+T33,"nova.compute.manager While synchronizing instance power states, found <NUM> instances in the database and <NUM> instances on the hypervisor.",45,nova-compute,WARNING,failure_run
+T34,nova.compute.manager Running instance usage audit for host cp-<NUM>.slowvm1.tcloud-pg0.utah.cloudlab.us from <NUM><NUM><NUM> <NUM>:<NUM>:<NUM> to <NUM><NUM><NUM> <NUM>:<NUM>:<NUM>. <NUM> instances.,30,nova-compute,INFO,failure_run
+T35,"nova.virt.libvirt.driver couldn't obtain the vcpu count from domain id: <UUID>, exception: Requested operation is not valid: cpu affinity is not supported",12,nova-compute,WARNING,failure_run
+T36,oslo_service.periodic_task Error during ComputeManager._run_image_cache_manager_pass,8,nova-compute,ERROR,healthy_A
+T37,oslo_service.periodic_task Traceback (most recent call last):,8,nova-compute,ERROR,healthy_A
+T38,"oslo_service.periodic_task task(self, context)",8,nova-compute,ERROR,healthy_A
+T39,"oslo_service.periodic_task self.driver.manage_image_cache(context, filtered_instances)",8,nova-compute,ERROR,healthy_A
+T40,"oslo_service.periodic_task self.image_cache_manager.update(context, all_instances)",8,nova-compute,ERROR,healthy_A
+T41,"oslo_service.periodic_task self._age_and_verify_cached_images(context, all_instances, base_dir)",8,nova-compute,ERROR,healthy_A
+T42,oslo_service.periodic_task inuse_backing_images = self._list_backing_images(),8,nova-compute,ERROR,healthy_A
+T43,oslo_service.periodic_task disk_path),8,nova-compute,ERROR,healthy_A
+T44,"oslo_service.periodic_task backing_file = images.qemu_img_info(path, format).backing_file",8,nova-compute,ERROR,healthy_A
+T45,oslo_service.periodic_task raise exception.InvalidDiskInfo(reason=msg),8,nova-compute,ERROR,healthy_A
+T46,oslo_service.periodic_task InvalidDiskInfo: Disk info file is invalid: qemu-img failed to execute on /var/lib/nova/instances/<UUID>/disk : Unexpected error while running command.,8,nova-compute,ERROR,healthy_A
+T47,oslo_service.periodic_task Command: /usr/bin/python -m oslo_concurrency.prlimit --as=<NUM> --cpu=<NUM> -- env LC_ALL=C LANG=C qemu-img info /var/lib/nova/instances/<UUID>/disk,8,nova-compute,ERROR,healthy_A
+T48,oslo_service.periodic_task Exit code: <NUM>,8,nova-compute,ERROR,healthy_A
+T49,oslo_service.periodic_task Stdout: u'',8,nova-compute,ERROR,healthy_A
+T50,"oslo_service.periodic_task Stderr: u""qemu-img: Could not open '/var/lib/nova/instances/<UUID>/disk': Could not open '/var/lib/nova/instances/<UUID>/disk': No such file or directory\n""",8,nova-compute,ERROR,healthy_A
+T51,keystonemiddleware.auth_token Bad response code while validating token: <NUM>,2,nova-api,ERROR,healthy_A
+T52,"keystonemiddleware.auth_token Identity response: <!DOCTYPE HTML PUBLIC ""-//IETF//DTD HTML <NUM>//EN"">",2,nova-api,WARNING,healthy_A
+T53,keystonemiddleware.auth_token Unable to validate token: Failed to fetch token data from identity server,2,nova-api,CRITICAL,healthy_A
